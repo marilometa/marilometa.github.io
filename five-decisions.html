@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Before You Build: The Five Decisions Kit · Marilo Meta</title>
+<meta name="description" content="Five decisions to make before you build any Salesforce automation: ownership, data, entry criteria, exceptions and testing. Free one-page worksheet and a full workbook." />
+<link rel="canonical" href="https://marilometa.github.io/five-decisions.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Before You Build: The Five Decisions Kit" />
+<meta property="og:description" content="Five decisions to make before you build any Salesforce automation. Free worksheet and full workbook." />
+<meta property="og:url" content="https://marilometa.github.io/five-decisions.html" />
+<meta property="og:image" content="https://marilometa.github.io/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#F5F8FB;--paper:#10314F;--paper-mute:#5A7089;--accent:#0176D3;--rule:rgba(16,49,79,0.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font-family:"Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:40px 24px 64px}
+.back{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;padding:8px 0;margin-bottom:40px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+h1{font-family:"Fraunces","Times New Roman",serif;font-weight:300;font-size:clamp(40px,7vw,76px);line-height:1;letter-spacing:-0.03em;margin-bottom:24px}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{font-family:"Fraunces","Times New Roman",serif;font-weight:300;font-size:clamp(18px,2.2vw,23px);color:var(--paper-mute);max-width:640px;margin-bottom:40px}
+ol{list-style:none;border-top:1px solid var(--rule);margin-bottom:48px}
+ol li{display:flex;gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
+ol .n{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:14px;padding-top:3px;min-width:24px}
+ol b{display:block;font-weight:600;font-size:18px}
+ol span.d{color:var(--paper-mute);font-size:16px}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-bottom:40px}
+.offer{border:1px solid var(--rule);border-radius:4px;padding:26px;background:#fff;display:flex;flex-direction:column}
+.offer h2{font-family:"Fraunces","Times New Roman",serif;font-weight:400;font-size:26px;margin-bottom:6px}
+.price{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:14px}
+.offer ul{padding-left:18px;color:var(--paper-mute);font-size:15px;margin-bottom:22px}
+.offer li{margin-bottom:6px}
+a.btn{margin-top:auto;display:inline-block;text-align:center;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#fff;background:var(--paper);padding:15px 22px;border-radius:2px;text-decoration:none}
+a.btn:hover{background:var(--accent)}
+a.btn.alt{background:#fff;color:var(--paper);border:1px solid var(--paper)}
+a.btn.alt:hover{background:var(--paper);color:#fff}
+.note{font-size:14px;color:var(--paper-mute);max-width:640px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="/">← Marilo Meta</a>
+  <div class="eyebrow">From the talk · Before You Build the Flow</div>
+  <h1>Five decisions <em>before</em> you build.</h1>
+  <p class="lede">Most automation rework doesn't come from bad building. It comes from building before five questions had answers.</p>
+
+  <ol>
+    <li><span class="n">01</span><div><b>Ownership</b><span class="d">Who owns it, and who hears when it breaks?</span></div></li>
+    <li><span class="n">02</span><div><b>Data</b><span class="d">What it reads, what it changes, and what is the source of truth.</span></div></li>
+    <li><span class="n">03</span><div><b>Entry criteria</b><span class="d">Exactly when it should run, and just as important, when not.</span></div></li>
+    <li><span class="n">04</span><div><b>Exceptions</b><span class="d">What happens when the data or the platform says no.</span></div></li>
+    <li><span class="n">05</span><div><b>Testing</b><span class="d">How you prove it works before your users find out it doesn't.</span></div></li>
+  </ol>
+
+  <div class="offers">
+    <div class="offer">
+      <h2>Free worksheet</h2>
+      <div class="price">Free</div>
+      <ul>
+        <li>One printable page</li>
+        <li>Three checks for each decision</li>
+        <li>Free to share with your team</li>
+      </ul>
+      <a class="btn alt" href="GUMROAD_FREE_URL" rel="noopener">Get the worksheet →</a>
+    </div>
+    <div class="offer">
+      <h2>The full kit</h2>
+      <div class="price">$39 · team licence $149</div>
+      <ul>
+        <li>12-page workbook: questions, traps and what to write down</li>
+        <li>A full worked example with a 9-case test plan</li>
+        <li>Decision Record and test plan templates, PDF and editable Word</li>
+      </ul>
+      <a class="btn" href="GUMROAD_KIT_URL" rel="noopener">Get the kit →</a>
+    </div>
+  </div>
+
+  <p class="note">The team licence covers up to 10 people in one company, for unlimited projects. Payment, tax and delivery are handled by Gumroad. 30-day refund, no questions asked.</p>
+  <p class="note">Independent workbook. Not made, sponsored or endorsed by Salesforce, Inc.</p>
+</main>
+</body>
+</html>
