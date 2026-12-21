@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Connected App Audit: Salesforce security in one afternoon · Marilo Meta</title>
+<meta name="description" content="Find every app that can read your Salesforce data and close the doors attackers used in 2025. Free 12-point checklist and a full audit kit with an app register spreadsheet." />
+<link rel="canonical" href="https://marilometa.github.io/connected-app-audit.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="The Connected App Audit" />
+<meta property="og:description" content="Salesforce security in one afternoon. Free checklist and full audit kit." />
+<meta property="og:url" content="https://marilometa.github.io/connected-app-audit.html" />
+<meta property="og:image" content="https://marilometa.github.io/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#F5F8FB;--paper:#10314F;--paper-mute:#5A7089;--accent:#0176D3;--rule:rgba(16,49,79,0.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font-family:"Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:40px 24px 64px}
+.back{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;padding:8px 0;margin-bottom:40px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+h1{font-family:"Fraunces","Times New Roman",serif;font-weight:300;font-size:clamp(40px,7vw,76px);line-height:1;letter-spacing:-0.03em;margin-bottom:24px}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{font-family:"Fraunces","Times New Roman",serif;font-weight:300;font-size:clamp(18px,2.2vw,23px);color:var(--paper-mute);max-width:640px;margin-bottom:40px}
+ol{list-style:none;border-top:1px solid var(--rule);margin-bottom:48px}
+ol li{display:flex;gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
+ol .n{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:14px;padding-top:3px;min-width:24px}
+ol b{display:block;font-weight:600;font-size:18px}
+ol span.d{color:var(--paper-mute);font-size:16px}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-bottom:40px}
+.offer{border:1px solid var(--rule);border-radius:4px;padding:26px;background:#fff;display:flex;flex-direction:column}
+.offer h2{font-family:"Fraunces","Times New Roman",serif;font-weight:400;font-size:26px;margin-bottom:6px}
+.price{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:14px}
+.offer ul{padding-left:18px;color:var(--paper-mute);font-size:15px;margin-bottom:22px}
+.offer li{margin-bottom:6px}
+a.btn{margin-top:auto;display:inline-block;text-align:center;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#fff;background:var(--paper);padding:15px 22px;border-radius:2px;text-decoration:none}
+a.btn:hover{background:var(--accent)}
+a.btn.alt{background:#fff;color:var(--paper);border:1px solid var(--paper)}
+a.btn.alt:hover{background:var(--paper);color:#fff}
+.note{font-size:14px;color:var(--paper-mute);max-width:640px;margin-bottom:12px}
+.why{background:#fff;border:1px solid var(--rule);border-left:3px solid var(--accent);padding:18px 22px;margin-bottom:40px;font-size:16px;color:var(--paper-mute);max-width:720px}
+.why b{color:var(--paper)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="/">← Marilo Meta</a>
+  <div class="eyebrow">Salesforce security · 2027 edition</div>
+  <h1>Who can read <em>your</em> Salesforce data?</h1>
+  <p class="lede">The biggest Salesforce data thefts of 2025 didn't break Salesforce. Attackers came in through connected apps that someone in the org had approved. This kit helps you find and close those doors in one afternoon.</p>
+
+  <div class="why">
+    <b>What happened in 2025.</b> Callers posing as IT support talked staff into approving a fake Data Loader app, then exported the data. Stolen tokens from the Salesloft Drift integration were used to pull data from Salesforce orgs; Google counted more than 700 organisations potentially affected. Salesforce then restricted uninstalled connected apps (September 2025) and blocked new connected apps by default (Spring '26).
+  </div>
+
+  <ol>
+    <li><span class="n">01</span><div><b>Find every app</b><span class="d">Four Setup pages, four different lists. Most audits miss one.</span></div></li>
+    <li><span class="n">02</span><div><b>Decide who can connect apps</b><span class="d">So a phone call can't add a new one.</span></div></li>
+    <li><span class="n">03</span><div><b>One limited user per integration</b><span class="d">A stolen token should open one door, not all of them.</span></div></li>
+    <li><span class="n">04</span><div><b>Trim powerful permissions</b><span class="d">A short list of who can export everything, and no secrets in your records.</span></div></li>
+    <li><span class="n">05</span><div><b>Tighten sign-in</b><span class="d">Strong MFA for admins, and IP rules that actually block.</span></div></li>
+    <li><span class="n">06</span><div><b>Keep watching</b><span class="d">Fifteen minutes a month with the free logs you already have.</span></div></li>
+  </ol>
+
+  <div class="offers">
+    <div class="offer">
+      <h2>Free checklist</h2>
+      <div class="price">Free</div>
+      <ul>
+        <li>12 checks on one printable page</li>
+        <li>Where to look in Setup for each one</li>
+        <li>Free to share with your team</li>
+      </ul>
+      <a class="btn alt" href="/downloads/connected-app-checklist.pdf" download>Download the checklist →</a>
+    </div>
+    <div class="offer">
+      <h2>The full audit kit</h2>
+      <div class="price">$49 · team licence $149 · January 2027</div>
+      <ul>
+        <li>11-page step-by-step guide with the traps for each step</li>
+        <li>App Register spreadsheet that scores each app's risk and flags who holds powerful permissions</li>
+        <li>A staff warning you can send today, and a first-hour incident checklist</li>
+      </ul>
+      <a class="btn" href="mailto:meta.marilo@gmail.com?subject=Connected%20App%20Audit%20pre-order&amp;body=Hi%20Marilo%2C%0A%0APlease%20reserve%20a%20copy%20of%20the%20Connected%20App%20Audit%20kit%20for%20me.%0A%0ALicence%20(single%20or%20team)%3A%0A%0AThanks%2C">Reserve a copy →</a>
+    </div>
+  </div>
+
+  <p class="note">The kit launches in January 2027. Reserve a copy by email and you'll get the payment link on launch day. Nothing is charged until then.</p>
+  <p class="note">For admins of small and mid-size orgs, including nonprofits. The team licence covers up to 10 people in one organisation. 30-day refund, no questions asked.</p>
+  <p class="note">Not a penetration test or legal advice. Based on public guidance from Salesforce and Google Threat Intelligence. Independent guide, not made, sponsored or endorsed by Salesforce, Inc.</p>
+  <p class="note">Also from Marilo: <a href="/five-decisions.html">Before You Build, the five decisions worksheet</a> for Salesforce automation.</p>
+</main>
+</body>
+</html>
