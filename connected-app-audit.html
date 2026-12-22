@@ -45,6 +45,13 @@ a.btn.alt:hover{background:var(--paper);color:#fff}
 .note{font-size:14px;color:var(--paper-mute);max-width:640px;margin-bottom:12px}
 .why{background:#fff;border:1px solid var(--rule);border-left:3px solid var(--accent);padding:18px 22px;margin-bottom:40px;font-size:16px;color:var(--paper-mute);max-width:720px}
 .why b{color:var(--paper)}
+.dates{margin-bottom:40px;max-width:720px}
+.dates h2{font-family:"Fraunces","Times New Roman",serif;font-weight:400;font-size:26px;margin-bottom:12px}
+.dates dl{border-top:1px solid var(--rule)}
+.dates .row{display:flex;flex-wrap:wrap;gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.dates dt{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:0.04em;color:var(--accent);min-width:150px;padding-top:3px}
+.dates dd{flex:1 1 300px;font-size:16px;color:var(--paper-mute)}
+.dates .src{font-size:14px;color:var(--paper-mute);margin-top:12px}
 </style>
 </head>
 <body>
@@ -56,6 +63,16 @@ a.btn.alt:hover{background:var(--paper);color:#fff}
 
   <div class="why">
     <b>What happened in 2025.</b> Callers posing as IT support talked staff into approving a fake Data Loader app, then exported the data. Stolen tokens from the Salesloft Drift integration were used to pull data from Salesforce orgs; Google counted more than 700 organisations potentially affected. Salesforce then restricted uninstalled connected apps (September 2025) and blocked new connected apps by default (Spring '26).
+  </div>
+
+  <div class="dates">
+    <h2>Three dates Salesforce has set for 2027</h2>
+    <dl>
+      <div class="row"><dt>20 February 2027</dt><dd>The OAuth username-password and user-agent flows are retired. Integrations that still sign in that way stop working.</dd></div>
+      <div class="row"><dt>30 March 2027</dt><dd>Apps without PKCE, refresh token rotation and a proof-of-possession control can no longer be installed in more orgs.</dd></div>
+      <div class="row"><dt>Summer '27</dt><dd>Salesforce ends support for connected apps. External Client Apps replace them.</dd></div>
+    </dl>
+    <p class="src">Already in force since 4 November 2026: refresh tokens left idle for 30 days expire. Dates have moved before, so check <a href="https://help.salesforce.com/s/articleView?id=005461287&amp;language=en_US">Salesforce Help</a> for the current list.</p>
   </div>
 
   <ol>
@@ -80,17 +97,18 @@ a.btn.alt:hover{background:var(--paper);color:#fff}
     </div>
     <div class="offer">
       <h2>The full audit kit</h2>
-      <div class="price">$49 · team licence $149 · January 2027</div>
+      <div class="price">$49 · team licence $149 · early 2027</div>
       <ul>
         <li>11-page step-by-step guide with the traps for each step</li>
         <li>App Register spreadsheet that scores each app's risk and flags who holds powerful permissions</li>
         <li>A staff warning you can send today, and a first-hour incident checklist</li>
+        <li>The 2027 dates, and where in Setup to check each one</li>
       </ul>
       <a class="btn" href="mailto:meta.marilo@gmail.com?subject=Connected%20App%20Audit%20pre-order&amp;body=Hi%20Marilo%2C%0A%0APlease%20reserve%20a%20copy%20of%20the%20Connected%20App%20Audit%20kit%20for%20me.%0A%0ALicence%20(single%20or%20team)%3A%0A%0AThanks%2C">Reserve a copy →</a>
     </div>
   </div>
 
-  <p class="note">The kit launches in January 2027. Reserve a copy by email and you'll get the payment link on launch day. Nothing is charged until then.</p>
+  <p class="note">The kit launches in early 2027. Reserve a copy by email and you'll get the payment link on launch day. Nothing is charged until then.</p>
   <p class="note">For admins of small and mid-size orgs, including nonprofits. The team licence covers up to 10 people in one organisation. 30-day refund, no questions asked.</p>
   <p class="note">Not a penetration test or legal advice. Based on public guidance from Salesforce and Google Threat Intelligence. Independent guide, not made, sponsored or endorsed by Salesforce, Inc.</p>
   <p class="note">Also from Marilo: <a href="/five-decisions.html">Before You Build, the five decisions worksheet</a> for Salesforce automation.</p>
