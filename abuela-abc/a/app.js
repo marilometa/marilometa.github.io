@@ -56,7 +56,8 @@ es:{name:'Que repase el nombre en las dos primeras líneas y lo escriba sin ayud
 
 const CAP=.72,XH=.5;const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const cleanName=v=>[...v.normalize('NFC').replace(/\s+/g,' ').replace(/[<>{}\\]/g,'').trimStart()].filter(c=>!/^[\ud800-\udfff]$/.test(c)).slice(0,32).join('');
-function fit(){$$('.sheet').forEach(s=>{const w=s.clientWidth;const p=s.firstElementChild;if(p&&w)p.style.transform=`scale(${(w/p.dataset.w).toFixed(5)})`})}
+const SL={en:'Page {i} of {n}, enlarge',de:'Seite {i} von {n}, vergrößern',it:'Pagina {i} di {n}, ingrandisci',fr:'Page {i} sur {n}, agrandir',sq:'Faqja {i} nga {n}, zmadhoje',es:'Página {i} de {n}, ampliar'};
+function fit(){const all=$$('.sheet[role]');all.forEach((s,i)=>{if(s.getAttribute('aria-label')==='+')s.setAttribute('aria-label',(SL[document.documentElement.lang]||SL.en).replace('{i}',i+1).replace('{n}',all.length))});$$('.sheet').forEach(s=>{const w=s.clientWidth;const p=s.firstElementChild;if(p&&w)p.style.transform=`scale(${(w/p.dataset.w).toFixed(5)})`})}
 const PX={A4:[793.7,1122.5],Letter:[816,1056]};
 const sheet=(h,paper)=>`<div class="sheet" role="button" tabindex="0" aria-label="+" style="aspect-ratio:${PX[paper][0]}/${PX[paper][1]}">${h.replace('<section ',`<section aria-hidden="true" data-w="${PX[paper][0]}" `)}</div>`;
 let printing=false,autoPrint=null;addEventListener('beforeprint',()=>{if(!printing&&autoPrint)fillPrint(...autoPrint())});
