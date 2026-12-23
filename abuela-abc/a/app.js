@@ -43,7 +43,7 @@ const ttl=(S,k)=>`<h2>${b(S)[k]}</h2><p class="home" lang="${OTHER[S.book]}">${o
 const P={};
 P.name=S=>pg(S,'p-name',`${ttl(S,'myName')}<p class="big">${b(S).iAm.replace('{n}',`<b>${esc(S.name)}</b>`)}</p>${trace(S.name,{fs:34,rows:['guide','light','empty']})}
  <div class="draw"><span>${ico('pencil','sm')} ${b(S).me}</span></div><div class="fill"><p>${b(S).age}</p><p>${b(S).live}</p></div><p class="note">${n(S).name}</p>`);
-P.letters=S=>{let ls=splitName(S.name,S.book);if(ls.length>12)ls=[...new Set(ls)].slice(0,16);const c=ls.length<=4?2:ls.length<=9?3:4;
+P.letters=S=>{let ls=splitName(S.name,S.book);if(ls.length>16)ls=[...new Set(ls)].slice(0,16);const c=ls.length<=4?2:ls.length<=9?3:4;
  return pg(S,'p-letters',`${ttl(S,'letters')}<div class="lgrid c${c}">${ls.map((l,i)=>{const r=ROW[S.book+':'+l];return r?`<div class="lt" style="--c:${COL[i%6]};--t:${TINT[i%6]}"><b>${l}</b>${ico(r[2])}<strong>${r[1]}</strong><small>${r[3]}</small></div>`:`<div class="lt no" style="--c:#777;--t:#eee"><b>${esc(l)}</b><small>${n(S).notIn}</small></div>`}).join('')}</div>`)};
 P.letter=(S,who='gm')=>{const g=who==='gm',t=b(S);return pg(S,'p-post',`<div class="stamp">${ico(g?'old-woman':'old-man')}</div><p class="hand">${(g?t.dearF:t.dearM).replace('{w}',esc(g?S.gm||t.gm:S.gp||t.gp))}</p>${t.post.map(x=>`<p class="hand">${x.replace('{n}',esc(S.name))}</p>`).join('')}
  <div class="draw tall"><span>${t.drew}</span></div><p class="hand">${t.love}</p><div class="sign"><p class="hand">${t.sign}</p>${trace(S.name,{w:95,fs:20,rows:['light']})}</div><p class="note">${n(S).post}</p>`)};
