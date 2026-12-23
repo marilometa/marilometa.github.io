@@ -1,0 +1,3 @@
+jsPDF 4, MIT, https://github.com/parallax/jsPDF
+Bagel Fat One and Rubik, SIL Open Font License 1.1, https://openfontlicense.org
+Sample pictures: Google Noto Emoji, Apache License 2.0, https://github.com/googlefonts/noto-emoji
