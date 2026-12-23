@@ -100,8 +100,9 @@ fr:{nameNote:'Repasse le prénom sur les deux premières lignes, puis écris-le 
 };
 
 const CAP=.72,XH=.5;const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
-const cleanName=v=>[...v.normalize('NFC').replace(/\s+/g,' ').replace(/[<>{}\\]/g,'').trimStart()].filter(c=>!/^[\ud800-\udfff]$/.test(c)).slice(0,24).join('');
-function fit(){$$('.sheet').forEach(s=>{const w=s.clientWidth;const p=s.firstElementChild;if(p&&w)p.style.transform=`scale(${(w/p.dataset.w).toFixed(5)})`})}
+const cleanName=v=>[...v.normalize('NFC').replace(/\s+/g,' ').replace(/[<>{}\\]/g,'').trimStart()].filter(c=>!/^[\ud800-\udfff]$/.test(c)).slice(0,32).join('');
+const SL={en:'Page {i} of {n}, enlarge',de:'Seite {i} von {n}, vergrößern',it:'Pagina {i} di {n}, ingrandisci',fr:'Page {i} sur {n}, agrandir',sq:'Faqja {i} nga {n}, zmadhoje',es:'Página {i} de {n}, ampliar'};
+function fit(){const all=$$('.sheet[role]');all.forEach((s,i)=>{if(s.getAttribute('aria-label')==='+')s.setAttribute('aria-label',(SL[document.documentElement.lang]||SL.en).replace('{i}',i+1).replace('{n}',all.length))});$$('.sheet').forEach(s=>{const w=s.clientWidth;const p=s.firstElementChild;if(p&&w)p.style.transform=`scale(${(w/p.dataset.w).toFixed(5)})`})}
 const PX={A4:[793.7,1122.5],Letter:[816,1056]};
 const sheet=(h,paper)=>`<div class="sheet" role="button" tabindex="0" aria-label="+" style="aspect-ratio:${PX[paper][0]}/${PX[paper][1]}">${h.replace('<section ',`<section aria-hidden="true" data-w="${PX[paper][0]}" `)}</div>`;
 let printing=false,autoPrint=null;addEventListener('beforeprint',()=>{if(!printing&&autoPrint)fillPrint(...autoPrint())});
@@ -165,10 +166,10 @@ function Recorder(el,{first=[],child='',onChange=()=>{}}){
   el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{inp.value='';set(b.dataset.w)});inp.oninput=()=>set(inp.value);
   inp.onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.click()};top();go.onclick=async()=>{go.disabled=true;const AC=window.AudioContext||window.webkitAudioContext;if(!V.ac)V.ac=new AC();V.ac.resume&&V.ac.resume();
    if(!navigator.mediaDevices||!window.MediaRecorder){go.disabled=false;return msg('Ky shfletues nuk regjistron dot. Hape këtë faqe në Safari ose Chrome.')}
-   try{st=await mic()}catch(e){go.disabled=false;return msg(e.name==='NotFoundError'?'Nuk u gjet mikrofon në këtë pajisje.':'Duhet leja për mikrofonin. Prek “Allow” ose “Lejo” kur të të pyesë telefoni. Nëse nuk të pyet, hape faqen në Safari ose Chrome.')}
+   try{st=await mic()}catch(e){go.disabled=false;return msg(e.name==='NotFoundError'?'Nuk u gjet mikrofon në këtë pajisje.':'Mikrofoni është i bllokuar për këtë faqe. Prek shenjën e vogël pranë adresës lart, lejo mikrofonin dhe hape faqen përsëri. Nëse nuk e gjen, kërko ndihmë nga familja.')}
    i=Math.max(0,order.findIndex(l=>!(V.cache[who]&&V.cache[who][l])));if(have()===36)return done();word()}}
  const top=()=>{const h=el.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});if(el.getBoundingClientRect().top<0)scrollTo(0,0)}};const mic=()=>navigator.mediaDevices.getUserMedia({audio:true});const live=()=>st&&st.getTracks().some(t=>t.readyState==='live');const off=()=>{if(st)st.getTracks().forEach(t=>t.stop())};
- const msg=t=>{const m=el.querySelector('.msg');if(m)m.textContent=t};
+ const msg=t=>{const m=el.querySelector('.msg');if(m){m.textContent=t;const r=m.getBoundingClientRect();if(t&&r.bottom>innerHeight)m.scrollIntoView({block:'center'})}};
  function word(){const r=byLetter[order[i]],got=V.cache[who]&&V.cache[who][r[0]];
   el.innerHTML=`<div class="rc"><div class="bar"><i style="width:${have()/36*100}%"></i></div><p class="cnt">${have()} nga 36</p><div class="card">${ico(r[2])}<b>${r[0]} ${low(r[0])}</b><strong>${r[1]}</strong></div>
   <button type="button" class="mic" aria-label="Regjistro fjalën ${r[1]}"><span>${got?'Përsërite':'Prek dhe fol'}</span></button><p class="msg" role="status"></p>

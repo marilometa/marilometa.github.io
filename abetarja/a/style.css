@@ -46,6 +46,7 @@ dialog{border:0;border-radius:24px;padding:28px;width:min(460px,calc(100vw - 32p
 .pick{display:inline-block;position:relative;overflow:hidden;border:2px solid #1b1b1f;border-radius:999px;padding:7px 15px;cursor:pointer;background:#fff}.pick input{position:absolute;inset:0;opacity:0;font-size:0;cursor:pointer}.pick:focus-within{outline:3px solid #2467C9;outline-offset:2px}
 .sheet[role=button]{cursor:zoom-in}#big{width:min(96vw,720px);padding:10px}#big .sheet{box-shadow:none}#big .row{display:flex;justify-content:space-between;gap:10px;padding-top:8px}
 #big .row{align-items:center}#big .row button{min-width:56px;min-height:48px;font-size:28px;line-height:1;border:2px solid #1b1b1f;background:#fff;border-radius:14px;cursor:pointer}
+#sx0{font-weight:700;margin:4px 0 0}#sx0:empty{display:none}
 .pg{--w:210mm;--h:297mm;width:var(--w);height:var(--h);background:#fff;color:#1b1b1f;position:relative;overflow:hidden;font:5.2mm/1.4 Andika,sans-serif;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left}
 .letter .pg{--w:215.9mm;--h:279.4mm}
 .pg *{box-sizing:border-box;margin:0;padding:0}
