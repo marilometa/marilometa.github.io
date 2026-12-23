@@ -78,7 +78,7 @@ P.name=S=>{const n=S.name;return pg('p-name',`${ttl('Emri im','')}
  <div class="draw"><span>${ico('pencil','sm')} ${S.sex==='f'?'Kjo':'Ky'} jam unë</span></div>
  <div class="fill"><p>Unë jam <i></i> ${S.sex==='f'?'vjeçe':'vjeç'}.</p><p>Unë jetoj në <i class="l"></i>.</p></div>
  <p class="note">${B[S.lang].nameNote}</p>`)};
-P.letters=S=>{let ls=splitName(S.name);if(ls.length>12)ls=[...new Set(ls)].slice(0,16);const c=ls.length<=4?2:ls.length<=9?3:4;
+P.letters=S=>{let ls=splitName(S.name);if(ls.length>16)ls=[...new Set(ls)].slice(0,16);const c=ls.length<=4?2:ls.length<=9?3:4;
  return pg('p-letters',`${ttl('Shkronjat e emrit tim',B[S.lang].lettersOf)}
  <div class="lgrid c${c}">${ls.map((l,i)=>{const r=byLetter[l];return r?`<div class="lt" style="--c:${COL[i%6]};--t:${TINT[i%6]}"><b>${l}</b>${ico(r[2])}<strong>${r[1]}</strong><small>${tr(S,r)}</small></div>`:`<div class="lt no" style="--c:#777;--t:#eee"><b>${esc(l)}</b><small>${B[S.lang].notIn}</small></div>`}).join('')}</div>`)};
 P.letter=(S,who='gm')=>{const gm=who==='gm';const nm=gm?S.gm:S.gp;return pg('p-post',`<div class="stamp">${ico(gm?'old-woman':'old-man')}</div>

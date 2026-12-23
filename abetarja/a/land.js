@@ -6,7 +6,7 @@ function draw(){const s=eff(),pp=pages(s);$('#pv').className=s.paper==='Letter'?
  const q=new URLSearchParams();if(S.name.trim()){q.set('n',S.name.trim());if(S.sex)q.set('s',S.sex)}history.replaceState(null,'',q.toString()?'#'+q:location.pathname);
  $$('.top nav a').forEach(a=>{a.hash=q.toString()});const z=new URL('../'.repeat(T.depth)+'zeri/',location.href);if(S.name.trim())z.hash=q;$('#rec').href=z;
  $('#wa').href='https://wa.me/?text='+encodeURIComponent(`Përshëndetje! Po bëjmë${S.name.trim()?` për fëmijën tonë, ${S.name.trim()},`:''} një abetare që flet. A mund t’i thuash fjalët me zërin tënd? Hape këtë link në telefon, dhe pastaj ma dërgo skedarin: ${z}`)}
-function names(s){const ls=[...new Set(splitName(s.name))].filter(l=>byLetter[l]);$('#tl').innerHTML=ls.map((l,i)=>`<button type="button" data-l="${l}" style="--t:${TINT[i%6]};--c:${COL[i%6]}">${ico(byLetter[l][2])}<b>${l}</b><span>${byLetter[l][1]}</span></button>`).join('')}
+function names(s){const ls=splitName(s.name).filter(l=>byLetter[l]);$('#tl').innerHTML=ls.map((l,i)=>`<button type="button" data-l="${l}" style="--t:${TINT[i%6]};--c:${COL[i%6]}">${ico(byLetter[l][2])}<b>${l}</b><span>${byLetter[l][1]}</span></button>`).join('')}
 autoPrint=()=>{const s=eff();return[pages(s),s.paper]};$('#n').value=S.name;$$('[name=sx]').forEach(r=>{r.checked=r.value===S.sex;r.onchange=()=>{S.sex=r.value;$('#sx0').textContent='';draw()}});
 $('#n').oninput=e=>{S.name=cleanName(e.target.value);if(e.target.value!==S.name)e.target.value=S.name;draw()};$('#gm').oninput=e=>{S.gm=cleanName(e.target.value);draw()};
 $('#hl').value=S.lang;$('#hl').onchange=e=>{S.lang=e.target.value;draw()};$('#pp').value=S.paper;$('#pp').onchange=e=>{S.paper=e.target.value;draw()};
