@@ -60,7 +60,7 @@ const low=l=>l.toLowerCase();
 // handwriting row in mm. Andika: capitals 0.72 em, x height 0.5 em, descender 0.24 em
 function trace(text,o={}){
   const w=o.w||182,rows=o.rows||['guide','light','empty'];let fs=o.fs||22;const gap=o.gap||5;
-  const chars=[...text].length;const max=(w-8)/(chars*0.60);if(!o.repeat&&fs>max)fs=max;
+  const wide=[...text].reduce((a,c)=>a+(/[\u1100-\u11ff\u2e80-\uffef]|\p{Extended_Pictographic}/u.test(c)?1.35:.6),0);const max=(w-8)/wide;if(!o.repeat&&fs>max)fs=max;
   const cap=fs*CAP,x=fs*XH,desc=fs*0.26,rh=cap+desc+gap;let s='';
   rows.forEach((r,i)=>{const y=i*rh+cap+1.5;
     s+=`<path d="M0 ${(y-cap).toFixed(2)}H${w}" stroke="#9db4cf" stroke-width=".25"/><path d="M0 ${(y-x).toFixed(2)}H${w}" stroke="#9db4cf" stroke-width=".25" stroke-dasharray="1.6 1.4"/><path d="M0 ${y.toFixed(2)}H${w}" stroke="#d3122b" stroke-width=".35"/>`;
@@ -232,7 +232,7 @@ const PDF={
    if(run&&Math.abs(r.top-run.t)>fs*.5)out();if(!run){if(ws)continue;run={s:'',l:r.left,r:r.right,t:r.top,h:r.height}}run.s+=ws?' ':c;if(!ws)run.r=r.right}out()},
  trace(d,e,r,X,Y,k){const vb=e.viewBox.baseVal,s=r.width*k/vb.width,ox=X(r.left),oy=Y(r.top);for(const n of e.children){const da=(n.getAttribute('stroke-dasharray')||'').split(' ').filter(Boolean).map(v=>v*s);d.setLineDashPattern(da,0);
    const hx=c=>c.match(/\w\w/g).map(v=>parseInt(v,16));if(n.tagName==='path'){const m=n.getAttribute('d').match(/M0 ([\d.]+)H([\d.]+)/);d.setDrawColor(...hx(n.getAttribute('stroke')));d.setLineWidth(n.getAttribute('stroke-width')*s);d.line(ox,oy+m[1]*s,ox+m[2]*s,oy+m[1]*s)}
-   else{const st=n.getAttribute('stroke');d.setFont('Andika','normal');d.setFontSize(n.getAttribute('font-size')*s/25.4*72);const x=ox+n.getAttribute('x')*s,y=oy+n.getAttribute('y')*s;if(st){d.setDrawColor(...hx(st));d.setLineWidth(n.getAttribute('stroke-width')*s);d.text(n.textContent,x,y,{renderingMode:'stroke'})}else{d.setTextColor(...hx(n.getAttribute('fill')));d.text(n.textContent,x,y,{renderingMode:'fill'})}}}d.setLineDashPattern([],0)}
+   else{const st=n.getAttribute('stroke');if(/[^\s\u0020-\u007e\u00a0-\u0148\u014a-\u017f\u0218-\u021b\u2018-\u201a\u201c-\u201e\u2022\u2026]/.test(n.textContent)){/* a script our font doesn't have: draw the row as a sharp picture */const z=14,f=n.getAttribute('font-size')*s,c=document.createElement('canvas'),g=c.getContext('2d'),fo=`${f*z}px Andika, sans-serif`;g.font=fo;const w=g.measureText(n.textContent).width/z+2;c.width=Math.ceil(w*z);c.height=Math.ceil(f*1.7*z);g.font=fo;g.textBaseline='alphabetic';if(st){g.strokeStyle=st;g.lineWidth=n.getAttribute('stroke-width')*s*z;g.setLineDash(da.map(v=>v*z));g.strokeText(n.textContent,z,f*1.25*z)}else{g.fillStyle=n.getAttribute('fill');g.fillText(n.textContent,z,f*1.25*z)}d.addImage(c.toDataURL('image/png'),'PNG',ox+n.getAttribute('x')*s-1,oy+n.getAttribute('y')*s-f*1.25,w,f*1.7,undefined,'FAST');continue}d.setFont('Andika','normal');d.setFontSize(n.getAttribute('font-size')*s/25.4*72);const x=ox+n.getAttribute('x')*s,y=oy+n.getAttribute('y')*s;if(st){d.setDrawColor(...hx(st));d.setLineWidth(n.getAttribute('stroke-width')*s);d.text(n.textContent,x,y,{renderingMode:'stroke'})}else{d.setTextColor(...hx(n.getAttribute('fill')));d.text(n.textContent,x,y,{renderingMode:'fill'})}}}d.setLineDashPattern([],0)}
 };
 // progress, then share or download. The share must start from its own tap, so the file is ready first.
 async function getPdf(make,paper,name,t){let g=$('#pd');if(!g){g=document.createElement('dialog');g.id='pd';document.body.append(g)}
