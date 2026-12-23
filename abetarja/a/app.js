@@ -101,9 +101,9 @@ fr:{nameNote:'Repasse le prénom sur les deux premières lignes, puis écris-le 
 
 const CAP=.72,XH=.5;const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const cleanName=v=>[...v.normalize('NFC').replace(/\s+/g,' ').replace(/[<>{}\\]/g,'').trimStart()].filter(c=>!/^[\ud800-\udfff]$/.test(c)).slice(0,24).join('');
-function fit(){$$('.sheet').forEach(s=>{const w=s.clientWidth;const p=s.firstElementChild;if(p&&w)p.style.zoom=(w/p.dataset.w).toFixed(4)})}
+function fit(){$$('.sheet').forEach(s=>{const w=s.clientWidth;const p=s.firstElementChild;if(p&&w)p.style.transform=`scale(${(w/p.dataset.w).toFixed(5)})`})}
 const PX={A4:[793.7,1122.5],Letter:[816,1056]};
-const sheet=(h,paper)=>`<div class="sheet" style="aspect-ratio:${PX[paper][0]}/${PX[paper][1]}">${h.replace('<section ',`<section data-w="${PX[paper][0]}" `)}</div>`;
+const sheet=(h,paper)=>`<div class="sheet" role="button" tabindex="0" aria-label="+" style="aspect-ratio:${PX[paper][0]}/${PX[paper][1]}">${h.replace('<section ',`<section aria-hidden="true" data-w="${PX[paper][0]}" `)}</div>`;
 let printing=false,autoPrint=null;addEventListener('beforeprint',()=>{if(!printing&&autoPrint)fillPrint(...autoPrint())});
 function fillPrint(pages,paper){document.documentElement.classList.add('pr');let p=$('#print');if(!p){p=document.createElement('div');p.id='print';document.body.append(p)}
  p.className=paper==='Letter'?'letter':'';p.innerHTML=pages.join('').replaceAll('id="g','id="pg').replaceAll('#g','#pg');
@@ -112,17 +112,24 @@ function printPages(pages,paper,title){const p=fillPrint(pages,paper);const t=do
  const im=$$('img',p).map(i=>i.decode?i.decode().catch(()=>{}):0);Promise.all([document.fonts.ready,...im]).then(()=>setTimeout(()=>{printing=true;window.print();setTimeout(()=>{printing=false},3000)},60))}
 const defPaper=()=>/^en-(US|CA)|^fr-CA/.test(navigator.language)?'Letter':'A4';
 
+// tap a page to see it large, swipe or use the arrows to go on
+function zoomPages(box){let i=0,g,x0=0;const all=()=>$$('.sheet',box);const show=()=>{const a=all(),s=a[i];if(!s)return;g.querySelector('.pgx').innerHTML='';const c=s.cloneNode(true);c.removeAttribute('role');c.removeAttribute('tabindex');g.className=box.classList.contains('letter')?'letter':'';g.querySelector('.pgx').append(c);g.querySelector('.n').textContent=(i+1)+' / '+a.length;const w=Math.min(g.querySelector('.pgx').clientWidth,(innerHeight-120)*s.clientWidth/s.clientHeight);c.style.width=w+'px';c.style.margin='0 auto';fit()};
+ const go=k=>{i=Math.max(0,Math.min(all().length-1,i+k));show()};
+ const open=s=>{g=$('#big');if(!g){g=document.createElement('dialog');g.id='big';document.body.append(g)}g.innerHTML='<div class="pgx"></div><div class="row"><button type="button" class="b1" aria-label="previous">‹</button><span class="n" role="status"></span><button type="button" class="b2" aria-label="next">›</button><button type="button" class="b3" aria-label="close">×</button></div>';g.querySelector('.b1').onclick=()=>go(-1);g.querySelector('.b2').onclick=()=>go(1);g.querySelector('.b3').onclick=()=>g.close();g.onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};g.onclick=e=>{if(e.target===g)g.close()};g.ontouchstart=e=>{x0=e.touches[0].clientX};g.ontouchend=e=>{const m=e.changedTouches[0].clientX-x0;if(Math.abs(m)>50)go(m<0?1:-1)};g.showModal();i=all().indexOf(s);show()};
+ box.addEventListener('click',e=>{const s=e.target.closest('.sheet');if(s)open(s)});box.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('sheet')){e.preventDefault();open(e.target)}})}
+function offline(base){if('serviceWorker' in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker&&navigator.serviceWorker.register(base+'sw.js').catch(()=>{})}
+
 // Family voices. Everything stays in this browser (IndexedDB). Nothing is uploaded.
 const V={cache:{},list:[],cur:'',
  db(){return this._d||(this._d=new Promise((ok,no)=>{const r=indexedDB.open('abetarja',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
  async tx(mode,fn){const d=await this.db();return new Promise((ok,no)=>{const t=d.transaction('v',mode);const q=fn(t.objectStore('v'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})},
  async load(){this.cache=Object.create(null);try{const ks=await this.tx('readonly',s=>s.getAllKeys()),vs=await this.tx('readonly',s=>s.getAll());ks.forEach((k,i)=>{const [w,l]=k;(this.cache[w]=this.cache[w]||Object.create(null))[l]=vs[i]})}catch(e){}
   this.list=Object.keys(this.cache);if(!this.cache[this.cur])this.cur=this.list[0]||''},
- async put(who,l,u8){(this.cache[who]=this.cache[who]||Object.create(null))[l]=u8;this.list=Object.keys(this.cache);this.cur=who;try{await this.tx('readwrite',s=>s.put(u8,[who,l]));return true}catch(e){return false}},
+ async put(who,l,u8){(this.cache[who]=this.cache[who]||Object.create(null))[l]=u8;this.list=Object.keys(this.cache);this.cur=who;try{if(!this.p&&navigator.storage&&navigator.storage.persist)this.p=navigator.storage.persist().catch(()=>{});await this.tx('readwrite',s=>s.put(u8,[who,l]));return true}catch(e){return false}},
  async del(who){delete this.cache[who];this.list=Object.keys(this.cache);if(this.cur===who)this.cur=this.list[0]||'';try{await this.tx('readwrite',s=>s.delete(IDBKeyRange.bound([who],[who,[]])))}catch(e){}},
  has(l){return !!(this.cache[this.cur]&&this.cache[this.cur][l])},
- play(l){if(this._a){this._a.pause()}
-  if(this.has(l)){const u=URL.createObjectURL(new Blob([this.cache[this.cur][l]],{type:'audio/wav'}));const a=this._a=new Audio(u);a.onended=()=>URL.revokeObjectURL(u);return a.play().then(()=>'voice',()=>'none')}
+ play(l){
+  if(this.has(l)){const u=URL.createObjectURL(new Blob([this.cache[this.cur][l]],{type:'audio/wav'}));const a=this._a||(this._a=new Audio());a.pause();if(this._u)URL.revokeObjectURL(this._u);this._u=u;a.src=u;/* one shared player: Safari only lets a player started by a tap play again later */return a.play().then(()=>'voice',()=>'voice')}
   const sq=window.speechSynthesis&&speechSynthesis.getVoices().find(v=>/^sq/i.test(v.lang));
   if(sq){speechSynthesis.cancel();const m=new SpeechSynthesisUtterance(byLetter[l][1]);m.voice=sq;m.lang=sq.lang;m.rate=.85;speechSynthesis.speak(m);return Promise.resolve('tts')}
   return Promise.resolve('none')},
@@ -183,3 +190,52 @@ function Recorder(el,{first=[],child='',onChange=()=>{}}){
  function half(){el.innerHTML=`<div class="rc rc-end"><h2>Bravo!</h2><p>I regjistrove shkronjat e emrit. Mund ta dërgosh tani, ose të vazhdosh me të gjitha 36 shkronjat.</p>${sendBtn}<button type="button" class="more">Vazhdo me të tjerat</button></div>`;wire();top();el.querySelector('.more').onclick=word}
  function done(){off();const n=have();el.innerHTML=`<div class="rc rc-end"><h2>${n===36?'Mbarove! Të gjitha 36.':`${n} fjalë gati`}</h2><p>Tani dërgoja familjes. Fëmija do ta dëgjojë zërin tënd sa herë që prek një shkronjë.</p>${sendBtn}<div class="again">${order.map(l=>{const g=V.cache[who]&&V.cache[who][l];return `<button type="button" data-l="${l}" class="${g?'ok':''}" aria-label="${byLetter[l][1]}${g?', gati':''}">${l}</button>`}).join('')}</div><p class="tiny">Prek një shkronjë për ta regjistruar ose përsëritur.</p><button type="button" class="more">Regjistron dikush tjetër</button></div>`;wire();top();el.querySelector('.more').onclick=start;el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{i=order.indexOf(b.dataset.l);word()})}
  start();return{stop:off}}
+
+// Draws the book pages into a real PDF in the browser. Nothing is uploaded.
+const PDF={
+ async lib(){if(window.jspdf&&window.PDFFONTS)return;const add=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('load'))};document.head.append(s)});await Promise.all([window.jspdf||add(PDF.base+'jspdf.js'),window.PDFFONTS||add(PDF.base+'pdf-fonts.js')])},
+ base:'a/',cache:new Map(),
+ async pic(svg,wmm,key){const px=Math.min(1100,Math.max(200,Math.round(wmm*9)))>420?640:320;const k=key+px;if(this.cache.has(k))return this.cache.get(k);
+  const c=svg.cloneNode(true),vb=svg.viewBox.baseVal,w=px,h=Math.round(px*vb.height/vb.width);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width',w);c.setAttribute('height',h);c.removeAttribute('class');
+  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c));await new Promise((ok,no)=>{im.onload=ok;im.onerror=no});
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);const o={d:cv.toDataURL('image/png'),a:'i'+this.cache.size,r:w/h};this.cache.set(k,o);return o},
+ async make(pages,paper,step=()=>{}){await this.lib();const L=paper==='Letter',W=L?215.9:210,H=L?279.4:297,k=25.4/96;
+  const d=new window.jspdf.jsPDF({unit:'mm',format:[W,H],compress:true,putOnlyUsedFonts:true});const F=window.PDFFONTS;
+  for(const [f,n,s] of [['a4','Andika','normal'],['a7','Andika','bold'],['f6','Fredoka','bold']]){d.addFileToVFS(f+'.ttf',F[f]);d.addFont(f+'.ttf',n,s)}
+  const box=document.createElement('div');box.className='pdfbox '+(L?'letter':'');document.body.append(box);
+  await Promise.all(['400 20px Andika','700 20px Andika','600 20px Fredoka'].map(f=>document.fonts.load(f,'Aë')));
+  try{for(let i=0;i<pages.length;i++){step(i,pages.length);if(i)d.addPage([W,H]);box.innerHTML=pages[i];await Promise.all([...box.querySelectorAll('img')].map(m=>m.decode().catch(()=>{})));await this.page(d,box.firstElementChild,k);await new Promise(r=>setTimeout(r,0))}}finally{box.remove()}
+  step(pages.length,pages.length);return d.output('blob')},
+ rgb(c){const m=c.match(/[\d.]+/g);if(!m||(m.length>3&&+m[3]===0))return null;return m.slice(0,3).map(Number)},
+ async page(d,pg,k){const O=pg.getBoundingClientRect(),X=v=>(v-O.left)*k,Y=v=>(v-O.top)*k;
+  const el=async e=>{const cs=getComputedStyle(e);if(cs.display==='none')return;const r=e.getBoundingClientRect();
+   if(e.tagName==='svg'){if(!r.width||!r.height)return;if(e.classList.contains('trace'))return this.trace(d,e,r,X,Y,k);
+    const pl=parseFloat(cs.paddingLeft)||0,pt=parseFloat(cs.paddingTop)||0,vb=e.viewBox.baseVal;let w=r.width-pl*2,h=r.height-pt*2;const s=Math.min(w/vb.width,h/vb.height);const iw=vb.width*s,ih=vb.height*s;const p=await this.pic(e,iw*k,e.innerHTML.length+':'+e.innerHTML.slice(0,160)+e.innerHTML.slice(-80));
+    d.addImage(p.d,'PNG',X(r.left+pl+(w-iw)/2),Y(r.top+pt+(h-ih)/2),iw*k,ih*k,p.a,'FAST');return}
+   if(e.tagName==='IMG'){const c=document.createElement('canvas');c.width=c.height=600;const g=c.getContext('2d');g.beginPath();g.arc(300,300,300,0,7);g.clip();g.drawImage(e,0,0,600,600);d.addImage(c.toDataURL('image/png'),'PNG',X(r.left),Y(r.top),r.width*k,r.height*k,undefined,'FAST');return}
+   const bg=this.rgb(cs.backgroundColor),w=r.width*k,h=r.height*k,rad=Math.min((cs.borderTopLeftRadius.endsWith('%')?r.width*parseFloat(cs.borderTopLeftRadius)/100:parseFloat(cs.borderTopLeftRadius)||0)*k,w/2,h/2);
+   const B=['Top','Right','Bottom','Left'].map(s=>({w:parseFloat(cs['border'+s+'Width'])*k,s:cs['border'+s+'Style'],c:this.rgb(cs['border'+s+'Color'])})).map(b=>b.s==='none'||!b.c?{w:0}:b);
+   if(bg&&w&&h){d.setFillColor(...bg);rad?d.roundedRect(X(r.left),Y(r.top),w,h,rad,rad,'F'):d.rect(X(r.left),Y(r.top),w,h,'F')}
+   if(cs.outlineStyle==='solid'&&parseFloat(cs.outlineWidth)>1&&e.className==='frame'){const o=(parseFloat(cs.outlineOffset)+parseFloat(cs.outlineWidth)/2)*k;d.setDrawColor(255,255,255);d.setLineWidth(parseFloat(cs.outlineWidth)*k);d.roundedRect(X(r.left)-o,Y(r.top)-o,w+2*o,h+2*o,rad+o,rad+o,'S')}
+   const dash=b=>d.setLineDashPattern(b.s==='dashed'?[Math.max(b.w*3,1.2),Math.max(b.w*2.5,1)]:b.s==='dotted'?[b.w,b.w]:[],0);
+   if(B.some(b=>b.w)){const u=B.every(b=>b.w===B[0].w);if(u){const b=B[0],q=b.w/2;d.setDrawColor(...b.c);d.setLineWidth(b.w);dash(b);rad?d.roundedRect(X(r.left)+q,Y(r.top)+q,w-b.w,h-b.w,Math.max(0,rad-q),Math.max(0,rad-q),'S'):d.rect(X(r.left)+q,Y(r.top)+q,w-b.w,h-b.w,'S')}
+    else B.forEach((b,i)=>{if(!b.w)return;d.setDrawColor(...b.c);d.setLineWidth(b.w);dash(b);const q=b.w/2,x=X(r.left),y=Y(r.top);i===0?d.line(x,y+q,x+w,y+q):i===1?d.line(x+w-q,y,x+w-q,y+h):i===2?d.line(x,y+h-q,x+w,y+h-q):d.line(x+q,y,x+q,y+h)});d.setLineDashPattern([],0)}
+   if(e.tagName==='LI'&&e.parentElement.tagName==='OL'){const fs=parseFloat(cs.fontSize),n=[...e.parentElement.children].indexOf(e)+1+'.';d.setFont('Andika','normal');d.setFontSize(fs*.75);d.setTextColor(27,27,31);const rg=document.createRange();rg.selectNodeContents(e);const f=rg.getClientRects()[0];d.text(n,X(r.left)-2,Y(f.top)+f.height*k*2500/3300,{align:'right'})}
+   for(const n of e.childNodes){if(n.nodeType===1)await el(n);else if(n.nodeType===3&&n.data.trim())this.text(d,n,cs,X,Y,k)}};
+  await el(pg)},
+ text(d,n,cs,X,Y,k){const fs=parseFloat(cs.fontSize),fr=cs.fontFamily.includes('Fredoka')&&cs.fontFamily.indexOf('Fredoka')<3,bold=fr||+cs.fontWeight>=600;d.setFont(fr?'Fredoka':'Andika',bold?'bold':'normal');d.setFontSize(fs*.75);d.setTextColor(...(this.rgb(cs.color)||[0,0,0]));
+  const asc=fr?974/1210:2500/3300,rg=document.createRange(),t=n.data;let run=null;const out=()=>{if(!run)return;const s=run.s.replace(/\s+$/,'');if(s){const w=(run.r-run.l)*k,pw=d.getTextWidth(s),c=[...s].length;d.text(s,X(run.l),Y(run.t)+run.h*k*asc,{charSpace:c>1?(w-pw)/(c-1):0})}run=null};
+  for(let i=0;i<t.length;){const c=String.fromCodePoint(t.codePointAt(i));rg.setStart(n,i);rg.setEnd(n,i+c.length);i+=c.length;const q=rg.getClientRects(),r=q[q.length-1];if(!r||!r.width){continue}const ws=/\s/.test(c);
+   if(run&&Math.abs(r.top-run.t)>fs*.5)out();if(!run){if(ws)continue;run={s:'',l:r.left,r:r.right,t:r.top,h:r.height}}run.s+=ws?' ':c;if(!ws)run.r=r.right}out()},
+ trace(d,e,r,X,Y,k){const vb=e.viewBox.baseVal,s=r.width*k/vb.width,ox=X(r.left),oy=Y(r.top);for(const n of e.children){const da=(n.getAttribute('stroke-dasharray')||'').split(' ').filter(Boolean).map(v=>v*s);d.setLineDashPattern(da,0);
+   const hx=c=>c.match(/\w\w/g).map(v=>parseInt(v,16));if(n.tagName==='path'){const m=n.getAttribute('d').match(/M0 ([\d.]+)H([\d.]+)/);d.setDrawColor(...hx(n.getAttribute('stroke')));d.setLineWidth(n.getAttribute('stroke-width')*s);d.line(ox,oy+m[1]*s,ox+m[2]*s,oy+m[1]*s)}
+   else{const st=n.getAttribute('stroke');d.setFont('Andika','normal');d.setFontSize(n.getAttribute('font-size')*s/25.4*72);const x=ox+n.getAttribute('x')*s,y=oy+n.getAttribute('y')*s;if(st){d.setDrawColor(...hx(st));d.setLineWidth(n.getAttribute('stroke-width')*s);d.text(n.textContent,x,y,{renderingMode:'stroke'})}else{d.setTextColor(...hx(n.getAttribute('fill')));d.text(n.textContent,x,y,{renderingMode:'fill'})}}}d.setLineDashPattern([],0)}
+};
+// progress, then share or download. The share must start from its own tap, so the file is ready first.
+async function getPdf(make,paper,name,t){let g=$('#pd');if(!g){g=document.createElement('dialog');g.id='pd';document.body.append(g)}
+ let stop=false;g.innerHTML=`<h2>${t.making}</h2><progress max="1" value="0"></progress><p id="pdn" role="status"></p><button type="button" class="lnk x">${t.cancel}</button>`;g.querySelector('.x').onclick=()=>g.close();g.onclose=()=>{stop=true};if(!g.open)g.showModal();
+ try{const pages=make();const b=await PDF.make(pages,paper,(i,n)=>{if(stop)throw new Error('stop');$('progress',g).value=i/n;$('#pdn').textContent=i+' / '+n});
+  const f=new File([b],name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'')+'.pdf',{type:'application/pdf'});const u=URL.createObjectURL(f);const can=navigator.canShare&&navigator.canShare({files:[f]});
+  g.innerHTML=`<h2>${t.ready}</h2><p>${t.shop}</p><div class="act">${can?`<button type="button" class="go s">${t.send}</button>`:''}<a class="${can?'sec':'go'}" href="${u}" download="${f.name}">${t.save}</a></div><button type="button" class="lnk x">${t.close}</button>`;
+  g.querySelector('.x').onclick=()=>g.close();g.onclose=()=>setTimeout(()=>URL.revokeObjectURL(u),6e4);const s=g.querySelector('.s');if(s)s.onclick=()=>navigator.share({files:[f]}).catch(()=>{});g.querySelector('.go').focus();return f}
+ catch(e){if(stop)return;g.innerHTML=`<h2>${t.fail}</h2><p>${t.failp}</p><button type="button" class="go x">${t.close}</button>`;g.querySelector('.x').onclick=()=>g.close()}}

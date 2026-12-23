@@ -10,8 +10,8 @@ function names(s){const ls=[...new Set(splitName(s.name))].filter(l=>byLetter[l]
 autoPrint=()=>{const s=eff();return[pages(s),s.paper]};$('#n').value=S.name;$$('[name=sx]').forEach(r=>{r.checked=r.value===S.sex;r.onchange=()=>{S.sex=r.value;draw()}});
 $('#n').oninput=e=>{S.name=cleanName(e.target.value);if(e.target.value!==S.name)e.target.value=S.name;draw()};$('#gm').oninput=e=>{S.gm=cleanName(e.target.value);draw()};
 $('#hl').value=S.lang;$('#hl').onchange=e=>{S.lang=e.target.value;draw()};$('#pp').value=S.paper;$('#pp').onchange=e=>{S.paper=e.target.value;draw()};
-$('#f').onsubmit=e=>{e.preventDefault();const s=eff();printPages(pages(s),s.paper,'Abetarja '+s.name)};
+PDF.base='../'.repeat(T.depth)+'a/';$('#f').onsubmit=e=>{e.preventDefault();document.activeElement.blur();const s=eff();getPdf(()=>pages(s),s.paper,'Abetarja '+s.name,T.pd)};$('#pr').onclick=()=>{const s=eff();printPages(pages(s),s.paper,'Abetarja '+s.name)};
 $('#sh').onclick=async()=>{const d={text:T.shareText,url:location.href};if(navigator.share){try{await navigator.share(d)}catch(e){}}else open('https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url),'_blank','noopener')};
 $('#tl').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const r=await V.play(b.dataset.l);b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');$('#vm').textContent=r==='none'?T.noVoice:r==='tts'?T.tts:''};
 $('#vf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=await V.unpack(f,w=>confirm(T.same.replace('{w}',w)));$('#vm').textContent=r?(r.saved?'':T.nosave+' ')+T.gotVoice.replace('{w}',r.who).replace('{n}',r.n):T.badFile};
-addEventListener('resize',fit);V.load();draw();document.fonts.ready.then(fit);
+addEventListener('resize',fit);V.load();draw();zoomPages($('#pv'));offline('../'.repeat(T.depth)||'./');document.fonts.ready.then(fit);
