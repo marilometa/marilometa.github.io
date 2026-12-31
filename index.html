@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-LMZOlhTVbAchhK4hvkpUa2tZI4d6ZgAce0tzToy6Kyo='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' blob: data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self'; manifest-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
+<meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-tO/C3aB2scqmL/c2RpCJPteGphHHAZdTbu0w2ZJ6qjY='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' blob: data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self'; manifest-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Marilo Meta: Salesforce MVP & CRM Architect</title>
 <meta name="description" content="Portfolio of Marilo Meta: Salesforce MVP, Application Architect, 22x Certified Consultant & Digital Transformation Advisor based in Washington, DC." />
@@ -46,6 +46,7 @@
   "sameAs": [
     "https://www.linkedin.com/in/marilometa",
     "https://trailblazer.me/id/mmeta",
+    "https://github.com/marilometa",
     "https://ldasolution.com",
     "https://ldaeurope.com"
   ]
@@ -432,7 +433,7 @@ blockquote{
 
 /* ───────────────────────── contact ───────────────────────── */
 .contact{
-  padding:160px 0 80px;
+  padding:112px 0 24px;
   position:relative;
   overflow:hidden;
 }
@@ -443,35 +444,55 @@ blockquote{
 }
 .contact h2{
   font-family:var(--serif);font-weight:300;
-  font-size:clamp(56px,8vw,120px);
+  font-size:clamp(56px,7vw,104px);
   line-height:0.95;letter-spacing:-0.04em;
-  margin-bottom:48px;
+  margin:20px 0 22px;
   font-variation-settings: "SOFT" 100;
 }
 .contact h2 em{font-style:italic;color:var(--accent)}
-.contact-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:80px;
-  margin-top:64px;
+.contact-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:start}
+@media(max-width:900px){.contact-layout{grid-template-columns:1fr;gap:40px}}
+.contact-lede{font-family:var(--serif);font-weight:300;font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:var(--paper-mute);max-width:520px}
+.contact-label{
+  font-family:var(--mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--accent);font-weight:500;margin:36px 0 12px;
 }
-@media(max-width:760px){.contact-grid{grid-template-columns:1fr;gap:48px}}
-.contact-block h3{
-  font-family:var(--mono);font-size:11px;letter-spacing:0.16em;
-  text-transform:uppercase;color:var(--accent);margin-bottom:20px;
+.enquiries{list-style:none;border-top:1px solid var(--rule-strong)}
+.enquiry{
+  display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;
+  padding:18px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--paper);
+  transition:background .2s,padding-left .2s;
 }
-.contact-link{
-  display:block;
-  font-family:var(--serif);font-weight:300;
-  font-size:clamp(22px,2.2vw,28px);
-  color:var(--paper);text-decoration:none;
-  padding:14px 0;border-bottom:1px solid var(--rule);
-  transition:all .25s;
-  letter-spacing:-0.01em;
+.enquiry::after{content:"→";grid-row:1 / span 2;grid-column:2;color:var(--accent);font-size:20px;transition:transform .2s}
+.enquiry:hover{background:rgba(1,118,211,0.04);padding-left:12px}
+.enquiry:hover::after{transform:translateX(4px)}
+.enquiry-title{font-family:var(--serif);font-size:23px;letter-spacing:-0.01em;line-height:1.2}
+.enquiry-desc{font-size:14.5px;color:var(--paper-mute);margin-top:4px;line-height:1.5}
+.contact-note{font-size:13px;color:var(--paper-mute);margin-top:14px;line-height:1.55;max-width:520px}
+.contact-card{
+  background:rgba(255,255,255,0.72);border:1px solid var(--rule-strong);border-radius:4px;
+  padding:8px 32px 28px;box-shadow:0 18px 50px -28px rgba(16,49,79,0.35);
 }
-.contact-link:hover{color:var(--accent);padding-left:12px}
-.contact-link::after{
-  content:" →";color:var(--accent);opacity:0;transition:opacity .25s;
+.contact-card .contact-label{margin-top:28px}
+.contact-email{
+  display:inline-block;font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.4vw,32px);
+  letter-spacing:-0.01em;color:var(--paper);text-decoration:none;overflow-wrap:anywhere;
 }
-.contact-link:hover::after{opacity:1}
+.contact-email:hover{color:var(--accent)}
+.contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.contact-actions .btn{cursor:pointer;background-color:transparent;font:inherit;font-family:var(--mono);font-size:12px}
+.contact-actions .btn-primary{background:var(--paper)}
+.contact-actions .btn-primary:hover{background:var(--accent)}
+.copy-status{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.contact-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  padding:13px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--paper);font-size:16px;
+}
+.contact-label + .contact-row{border-top:1px solid var(--rule)}
+.contact-go{font-family:var(--mono);font-size:12px;letter-spacing:0.04em;color:var(--accent)}
+.contact-row:hover span:first-child{color:var(--accent)}
+.contact ~ footer,.contact footer{margin-top:64px}
+.contact-where{font-family:var(--mono);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--paper-mute);margin-top:22px}
 
 /* ───────────────────────── footer ───────────────────────── */
 footer{
@@ -637,7 +658,7 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
 
 /* readability: no small label under 12px, stronger muted contrast */
 :root{--paper-mute:#4E6680;--accent:#016DC4}
-.stat-label,.case-industry,.speak-where,.speak-year,.quote-attr,.contact-block h3,footer,.svc-num,.cap,.now-meta{font-size:12px}
+.stat-label,.case-industry,.speak-where,.speak-year,.quote-attr,footer,.svc-num,.cap,.now-meta{font-size:12px}
 
 /* ───────────────────────── v2026.12 phones: compact, swipe, tap to open ───────────────────────── */
 html{scroll-padding-top:72px}
@@ -750,11 +771,19 @@ tbody.folded{display:none}
   .events td:nth-child(3){text-align:right}
 
   /* contact */
-  .contact{padding:52px 0 8px}
-  .contact h2{font-size:46px;margin-bottom:16px}
-  .contact-grid{margin-top:26px;gap:26px}
-  .contact-block h3{margin-bottom:6px}
-  .contact-link{font-size:19px;padding:11px 0;overflow-wrap:anywhere}
+  .contact{padding:44px 0 8px}
+  .contact h2{font-size:46px;margin:10px 0 12px}
+  .contact-lede{font-size:18px}
+  .contact-label{margin:26px 0 8px}
+  .enquiry{padding:14px 2px}
+  .enquiry-title{font-size:20px}
+  .enquiry-desc{font-size:14px}
+  .contact-card{padding:4px 20px 22px}
+  .contact-card .contact-label{margin-top:22px}
+  .contact-email{font-size:24px}
+  .contact-actions .btn{flex:1 1 0;justify-content:center;padding:12px 8px;letter-spacing:0.05em;white-space:nowrap}
+  .contact-row{font-size:15px;padding:12px 0;flex-wrap:nowrap}
+  .contact footer{margin-top:36px}
   footer{padding:24px 0;margin-top:28px}
 }
 
@@ -792,7 +821,8 @@ tbody.folded{display:none}
   .case-impact{ padding-left:20px !important; }
   .quote-block{ grid-template-columns:1fr !important; gap:24px !important; }
   .speak-grid{ grid-template-columns:repeat(3,1fr) !important; }
-  .contact-grid{ grid-template-columns:1fr 1fr !important; }
+  .contact-layout{ grid-template-columns:1fr 1fr !important; gap:32px !important; }
+  .contact-actions{ display:none !important; }
   .recog-item{ grid-template-columns:120px 1fr !important; }
 }
 </style>
@@ -1157,26 +1187,49 @@ tbody.folded{display:none}
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="section-head" style="margin-bottom:0">
-      <div class="section-num">05 / Contact</div>
-      <div></div>
-    </div>
-    <h2>Get in <em>touch.</em></h2>
-    <p class="section-lede" style="max-width:720px">
-      For Salesforce project enquiries, send a short description of the process, what needs to improve and your timing. I'll let you know whether I can help. Please leave out passwords and confidential data. Speaking and community enquiries are welcome too.
-    </p>
+    <div class="contact-layout">
+      <div class="contact-intro">
+        <div class="section-num">05 / Contact</div>
+        <h2>Get in <em>touch.</em></h2>
+        <p class="contact-lede">Tell me what you're working on and I'll let you know whether I can help.</p>
 
-    <div class="contact-grid">
-      <div class="contact-block">
-        <h3>Direct</h3>
-        <a class="contact-link" href="mailto:meta.marilo@gmail.com?subject=Salesforce%20project%20enquiry&amp;body=Process%20or%20team%3A%0AWhat%20needs%20to%20improve%3A%0ADesired%20outcome%3A%0APreferred%20timing%3A%0A%0APlease%20leave%20out%20passwords%20and%20confidential%20data.">meta.marilo@gmail.com</a>
-        <a class="contact-link" href="https://www.linkedin.com/in/marilometa" target="_blank" rel="noopener">linkedin.com/in/marilometa</a>
+        <h3 class="contact-label" id="enquiry-label">What is it about?</h3>
+        <ul class="enquiries" aria-labelledby="enquiry-label">
+          <li><a class="enquiry" href="mailto:meta.marilo@gmail.com?subject=Salesforce%20project%20enquiry&amp;body=Process%20or%20team%3A%0AWhat%20needs%20to%20improve%3A%0ADesired%20outcome%3A%0APreferred%20timing%3A%0A%0APlease%20leave%20out%20passwords%20and%20confidential%20data.">
+            <span class="enquiry-title">A Salesforce project</span>
+            <span class="enquiry-desc">A process to improve, a system to fix or a new build.</span>
+          </a></li>
+          <li><a class="enquiry" href="mailto:meta.marilo@gmail.com?subject=Speaking%20invitation&amp;body=Event%3A%0ADate%20and%20place%3A%0AAudience%3A%0ATopic%20or%20format%20you%20have%20in%20mind%3A">
+            <span class="enquiry-title">Speaking</span>
+            <span class="enquiry-desc">Talks, keynotes and panels for Salesforce and community events.</span>
+          </a></li>
+          <li><a class="enquiry" href="mailto:meta.marilo@gmail.com?subject=Community%20enquiry&amp;body=What%20you%20have%20in%20mind%3A">
+            <span class="enquiry-title">Community</span>
+            <span class="enquiry-desc">Albania Dreamin', user groups and other community work.</span>
+          </a></li>
+        </ul>
+        <p class="contact-note">Each option opens an email with a few questions to answer. Please leave out passwords and confidential data.</p>
       </div>
-      <div class="contact-block">
-        <h3>Profiles &amp; organizations</h3>
-        <a class="contact-link" href="https://trailblazer.me/id/mmeta" target="_blank" rel="noopener">trailblazer.me/id/mmeta</a>
-        <a class="contact-link" href="https://ldasolution.com" target="_blank" rel="noopener">ldasolution.com</a>
-        <a class="contact-link" href="https://ldaeurope.com" target="_blank" rel="noopener">ldaeurope.com</a>
+
+      <div class="contact-card">
+        <h3 class="contact-label">Email</h3>
+        <a class="contact-email" href="mailto:meta.marilo@gmail.com">meta.marilo@gmail.com</a>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:meta.marilo@gmail.com">Email me</a>
+          <button type="button" class="btn btn-ghost copy-email" data-copy="meta.marilo@gmail.com" hidden>Copy address</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+
+        <h3 class="contact-label">LinkedIn</h3>
+        <a class="contact-row" href="https://www.linkedin.com/in/marilometa" target="_blank" rel="noopener"><span>linkedin.com/in/marilometa</span><span class="contact-go">Connect →</span></a>
+
+        <h3 class="contact-label">Elsewhere</h3>
+        <a class="contact-row" href="https://trailblazer.me/id/mmeta" target="_blank" rel="noopener"><span>Trailblazer</span><span class="contact-go">trailblazer.me/id/mmeta</span></a>
+        <a class="contact-row" href="https://github.com/marilometa" target="_blank" rel="noopener"><span>GitHub</span><span class="contact-go">github.com/marilometa</span></a>
+        <a class="contact-row" href="https://ldasolution.com" target="_blank" rel="noopener"><span>LDA Digital Solutions</span><span class="contact-go">ldasolution.com</span></a>
+        <a class="contact-row" href="https://ldaeurope.com" target="_blank" rel="noopener"><span>LDA Europe</span><span class="contact-go">ldaeurope.com</span></a>
+
+        <p class="contact-where">Washington, DC · Eastern Time</p>
       </div>
     </div>
 
@@ -1268,6 +1321,22 @@ function fitScreen(){
 phone.addEventListener('change', fitScreen);
 fitScreen();
 addEventListener('beforeprint', ()=>folds.forEach(f=>setFold(f, false)));
+
+// copy the email address
+const copyBtn = document.querySelector('.copy-email');
+const copyStatus = document.querySelector('.copy-status');
+if(copyBtn && navigator.clipboard && window.isSecureContext){
+  copyBtn.hidden = false;
+  copyBtn.addEventListener('click', async ()=>{
+    try{
+      await navigator.clipboard.writeText(copyBtn.dataset.copy);
+      copyStatus.textContent = 'Copied';
+    }catch(err){
+      copyStatus.textContent = 'Copy failed, please select the address';
+    }
+    setTimeout(()=>{ copyStatus.textContent = ''; }, 2500);
+  });
+}
 </script>
 </body>
 </html>
