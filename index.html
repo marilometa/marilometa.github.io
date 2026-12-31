@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-guAyzp5cz2ITZkxlNeYid70h3czNT1zSZqU+3HN0osI='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' blob: data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self'; manifest-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
+<meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-LMZOlhTVbAchhK4hvkpUa2tZI4d6ZgAce0tzToy6Kyo='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' blob: data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self'; manifest-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Marilo Meta: Salesforce MVP & CRM Architect</title>
 <meta name="description" content="Portfolio of Marilo Meta: Salesforce MVP, Application Architect, 22x Certified Consultant & Digital Transformation Advisor based in Washington, DC." />
@@ -113,14 +113,14 @@ body::before{
   text-decoration:none;
 }
 .nav-mark::before{content:"●  ";color:var(--accent);font-size:12px;vertical-align:middle}
-.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links{display:flex;gap:32px;align-items:center;position:relative}
 .nav-links a{
   color:var(--paper-mute);text-decoration:none;
   font-size:13px;letter-spacing:0.04em;
   font-family:var(--mono);text-transform:uppercase;
   transition:color .2s;
 }
-.nav-links a:hover{color:var(--accent)}
+.nav-links a:hover,.nav-links a.active{color:var(--accent)}
 .nav-cta{
   font-family:var(--mono);font-size:12px;letter-spacing:0.08em;
   text-transform:uppercase;color:#FFFFFF;
@@ -128,49 +128,6 @@ body::before{
   text-decoration:none;transition:all .2s;
 }
 .nav-cta:hover{background:var(--accent);color:#FFFFFF}
-.nav-toggle{
-  display:none;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:5px;
-  width:44px;height:44px;
-  margin-right:-6px;
-  background:none;border:none;cursor:pointer;
-  padding:0;
-}
-.nav-toggle span{
-  display:block;width:22px;height:1px;
-  background:var(--paper);transition:all .25s;
-}
-.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
-.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.mobile-menu{
-  display:none;
-  flex-direction:column;
-  background:rgba(255,255,255,0.98);
-  border-top:1px solid var(--rule);
-  padding:8px 24px 24px;
-}
-.mobile-menu.open{display:flex}
-.mobile-menu a{
-  color:var(--paper-mute);text-decoration:none;
-  font-family:var(--mono);font-size:14px;letter-spacing:0.04em;
-  text-transform:uppercase;
-  padding:16px 0;border-bottom:1px solid var(--rule);
-}
-.mobile-menu a:last-child{border-bottom:none}
-.mobile-menu .mobile-cta{
-  color:var(--accent);margin-top:8px;
-}
-@media(max-width:820px){
-  .nav-inner{padding:14px 24px}
-  .nav-links{display:none}
-  .nav-cta{display:none}
-  .nav-toggle{display:flex}
-}
-
 /* ───────────────────────── hero ───────────────────────── */
 .hero{
   padding:180px 0 120px;
@@ -679,12 +636,132 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
 :root{--paper-mute:#4E6680;--accent:#016DC4}
 .stat-label,.case-industry,.speak-where,.speak-year,.quote-attr,.contact-block h3,footer,.svc-num,.cap,.now-meta{font-size:12px}
 
+/* ───────────────────────── v2026.12 phones: compact, swipe, tap to open ───────────────────────── */
+html{scroll-padding-top:72px}
+.fold-btn{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:16px;padding:10px 16px;
+  font-family:var(--mono);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--accent);background:transparent;border:1px solid var(--rule-strong);border-radius:2px;cursor:pointer;
+}
+.fold-btn::after{content:"+";font-size:15px;line-height:1}
+.fold-btn[aria-expanded="true"]::after{content:"−"}
+.fold-btn:hover{border-color:var(--accent)}
+.fold-btn[hidden]{display:none}
+tbody.folded{display:none}
+.flag-grid.folded > div:not(.wide){display:none}
+.flag-grid.folded{gap:0}
+@media(max-width:820px){
+  html{scroll-padding-top:60px}
+  .nav-inner{flex-wrap:wrap;padding:8px 20px 0;row-gap:0}
+  .nav-mark{font-size:18px}
+  .nav-cta{padding:8px 12px}
+  .nav-cta-long{display:none}
+  .nav-links{
+    display:flex;order:3;width:calc(100% + 40px);margin:0 -20px;padding:8px 20px 10px;gap:6px;
+    overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{
+    flex:none;font-size:12px;letter-spacing:0.02em;padding:8px 12px;
+    border:1px solid var(--rule-strong);border-radius:999px;background:rgba(255,255,255,.6);color:var(--paper);
+  }
+  .nav-links a.active{background:var(--paper);border-color:var(--paper);color:#FFFFFF}
+  .nav.scrolled .nav-inner{padding-top:0;padding-bottom:0}
+  .nav.scrolled .nav-mark,.nav.scrolled .nav-cta{display:none}
+}
+@media(max-width:760px){
+  section{padding:44px 0}
+  .section-head{margin-bottom:24px;gap:6px}
+  .section-num{padding-top:0}
+  .section-title{font-size:34px}
+  .section-lede{font-size:17px;margin-top:10px}
+
+  .hero{padding:118px 0 40px}
+  .hero::after{display:none}
+  .eyebrow{margin-bottom:18px}
+  h1.name{font-size:46px;margin-bottom:8px}
+  .role{font-size:25px}
+  .hero-sub{margin-top:22px;gap:26px}
+  .tagline{font-size:19px}
+  .audience{font-size:15px;margin-top:12px}
+  .hero-actions{margin-top:20px}
+  .hero-actions .btn{flex:1 1 0;justify-content:center;padding:12px 10px}
+  .hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .hero-meta-row{flex-direction:column;justify-content:flex-start;gap:4px;padding:10px 0}
+  .hero-meta-row span:last-child{text-align:left;line-height:1.45}
+  .hero-meta-row:nth-last-child(2){border-bottom:1px solid var(--rule-strong)}
+
+  #now{padding:36px 0 !important}
+  .now{gap:10px}
+  .now-label{padding-top:0}
+  .now h3{font-size:22px}
+  .now-meta{margin-bottom:12px}
+  .now p{font-size:15px;line-height:1.6}
+
+  .stats{gap:20px 16px}
+  .stat-num{font-size:40px;margin-bottom:6px}
+  section:has(> .wrap > .stats){padding:32px 0 !important}
+
+  /* swipeable rows */
+  .services,.more{
+    display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    margin:0 -24px;padding:2px 24px 10px;scroll-padding:0 24px;
+    background:none;border:none;scrollbar-width:thin;
+  }
+  .services > *, .more > *{flex:0 0 84%;scroll-snap-align:start}
+  .services .reveal,.more .reveal{opacity:1;transform:none;transition:none}
+  .svc,.svc + .svc{padding:22px 20px !important;border:1px solid var(--rule-strong) !important;border-radius:2px;background:var(--ink)}
+  .svc-num{margin-bottom:12px}
+  .svc-title{font-size:21px;margin-bottom:10px}
+  .svc-body{font-size:14.5px;line-height:1.6}
+  .more-item{border:1px solid var(--rule-strong);border-radius:2px;padding:22px 20px}
+  .more-item p{font-size:14.5px;line-height:1.6}
+  .more-title{margin:40px 0 14px;display:flex;justify-content:space-between;gap:12px}
+  .more-title::after{content:"swipe →";color:var(--paper-mute);letter-spacing:0.08em}
+  .more-title::after{content:"swipe →" / ""}
+  .more.talks{margin-bottom:8px}
+  .repo-name{font-size:19px}
+
+  .creds{margin-top:28px;padding-top:24px;gap:24px}
+  .cred-note{margin-bottom:12px}
+  .caps{gap:6px}
+  .cap{padding:6px 10px}
+
+  /* case studies */
+  .flag{padding:26px 0}
+  .flag-head{margin-bottom:12px;gap:4px}
+  .case-num{font-size:30px}
+  .flag-head h3{font-size:22px}
+  .flag-head .case-industry{margin-bottom:8px}
+  .flag-grid{gap:18px}
+  .flag-grid dd{font-size:15px;line-height:1.6}
+
+  /* recognition */
+  .recog-groups{gap:28px}
+  .recog-group .recog-item{grid-template-columns:92px 1fr;gap:12px;padding:11px 0}
+  .recog-text{font-size:14.5px}
+
+  /* events */
+  .events tr{padding:11px 0}
+  .events td:first-child{font-size:17px}
+  .events td:nth-child(3){text-align:right}
+
+  /* contact */
+  .contact{padding:52px 0 8px}
+  .contact h2{font-size:46px;margin-bottom:16px}
+  .contact-grid{margin-top:26px;gap:26px}
+  .contact-block h3{margin-bottom:6px}
+  .contact-link{font-size:19px;padding:11px 0;overflow-wrap:anywhere}
+  footer{padding:24px 0;margin-top:28px}
+}
+
 /* ───────────────────────── print ───────────────────────── */
 @media print{
   @page{ size:letter; margin:0.4in 0.5in 0.6in; }
   .hero .role em{ animation:none; background:none; -webkit-text-fill-color:var(--accent); }
   body::before{ display:none; }
   .nav{ display:none !important; }
+  .fold-btn{ display:none !important; }
   .hero{ padding:12px 0 24px; }
   section{ padding:20px 0; border-bottom:none; }
   .stats{ padding-top:0; }
@@ -730,18 +807,7 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
       <a href="#speaking">Events</a>
       <a href="#contact">Contact</a>
     </div>
-    <a href="https://www.linkedin.com/in/marilometa" target="_blank" rel="noopener" class="nav-cta">Connect with me</a>
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="#work">Work</a>
-    <a href="#capabilities">Expertise</a>
-    <a href="#recognition">Recognition</a>
-    <a href="#speaking">Events</a>
-    <a href="#contact">Contact</a>
-    <a href="https://www.linkedin.com/in/marilometa" target="_blank" rel="noopener" class="mobile-cta">Connect with me</a>
+    <a href="https://www.linkedin.com/in/marilometa" target="_blank" rel="noopener" class="nav-cta">Connect<span class="nav-cta-long"> with me</span></a>
   </div>
 </nav>
 
@@ -809,7 +875,7 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
       </div>
     </div>
 
-    <div class="services">
+    <div class="services" role="group" aria-label="Services">
       <div class="svc reveal">
         <div class="svc-num">A: Architecture &amp; data</div>
         <h3 class="svc-title">A data model that fits how you work.</h3>
@@ -879,7 +945,7 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
             <h3>A pro bono build the client chose to continue.</h3>
           </div>
         </div>
-        <dl class="flag-grid">
+        <dl class="flag-grid" id="case-1-detail" data-fold="Read the full case">
           <div><dt>Problem &amp; scope</dt><dd>A national veterans nonprofit needed a complete Salesforce and Account Engagement setup for member communications. The scope covered email domain setup, subscription management, member registration, duplicate management and a review of existing dashboards.</dd></div>
           <div><dt>My role</dt><dd>Pro bono consultant, matched through Catchafire. I designed and configured the build.</dd></div>
           <div><dt>Key decisions &amp; constraints</dt><dd>Members choose what they receive through an Email Preference Center, which routes them into five segmented lists. Duplicates are handled with Salesforce's native duplicate management rather than a separate tool. The work was delivered as a pro bono engagement.</dd></div>
@@ -903,7 +969,7 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
             <h3>From an at-risk go-live to executive sign-off in two weeks.</h3>
           </div>
         </div>
-        <dl class="flag-grid">
+        <dl class="flag-grid" id="case-2-detail" data-fold="Read the full case">
           <div><dt>Problem &amp; scope</dt><dd>An analytics company's Sales Cloud go-live was at risk. The scope was to stabilize the implementation and get it approved by executives.</dd></div>
           <div><dt>My role</dt><dd>I took over as delivery lead and Salesforce admin.</dd></div>
           <div><dt>Key decisions &amp; constraints</dt><dd>The main constraint was a two-week window. I re-prioritized the backlog and ran daily stand-ups to keep the team focused on what approval required.</dd></div>
@@ -926,7 +992,7 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
             <h3>One scoring model for sales and marketing.</h3>
           </div>
         </div>
-        <dl class="flag-grid">
+        <dl class="flag-grid" id="case-3-detail" data-fold="Read the full case">
           <div><dt>Problem &amp; scope</dt><dd>A B2B revenue operations team needed lead and contact scoring, plus revenue reporting that sales and marketing would both rely on.</dd></div>
           <div><dt>My role</dt><dd>I delivered the work in sprints, covering backlog grooming, sprint planning, demos and regular stakeholder reviews.</dd></div>
           <div><dt>Key decisions &amp; constraints</dt><dd>The data model, automation and reports were tied to business metrics and governance rules the team had defined.</dd></div>
@@ -942,14 +1008,14 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
     </div>
 
     <h3 class="more-title">More engagements</h3>
-    <div class="more">
+    <div class="more" role="group" aria-label="More engagements">
       <div class="more-item reveal"><div class="case-industry">Recruitment · Sales Cloud</div><p>Moved a regional recruitment agency from spreadsheets and email threads to Sales Cloud, with custom candidate and job objects, approval automation and Gmail integration.</p></div>
       <div class="more-item reveal reveal-d2"><div class="case-industry">Public sector · Service Cloud</div><p>Brought citizen requests and internal cases for a national public agency into one system, with automated workflows, a self-service portal and an audit trail across departments.</p></div>
       <div class="more-item reveal"><div class="case-industry">Healthcare · Service Cloud</div><p>Built triage automation and referral routing for patient inquiries, with reporting for leadership.</p></div>
       <div class="more-item reveal reveal-d2"><div class="case-industry">Financial services · Sales Cloud</div><p>Consolidated loan data from three systems into Sales Cloud, with automated lead assignment, approval flows, accounting integration and a single dashboard.</p></div>
     </div>
     <h3 class="more-title">Code &amp; architecture</h3>
-    <div class="more">
+    <div class="more" role="group" aria-label="Code and architecture">
       <div class="more-item reveal">
         <div class="case-industry">Public repository · Salesforce Enterprise Edition</div>
         <div class="repo-name">Salesforce Finance Layer</div>
@@ -1030,7 +1096,7 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
     </div>
 
     <h3 class="more-title" style="margin-top:0">Recent talks</h3>
-    <div class="more talks">
+    <div class="more talks" role="group" aria-label="Recent talks">
       <div class="more-item reveal">
         <div class="case-industry">Mexico Dreamin' · Mexico City · 20 Nov 2026</div>
         <div class="repo-name">Before You Build the Flow: Five Decisions That Prevent Rework</div>
@@ -1065,6 +1131,8 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
         <tr><td>Polish Dreamin'</td><td>Wrocław</td><td>2024 · 2025</td><td><span class="role-tag org">Speaker</span></td></tr>
         <tr><td>Architect Dreamin'</td><td>Berlin</td><td>2024</td><td><span class="role-tag org">Speaker</span></td></tr>
         <tr><td>CzechDreamin</td><td>Prague</td><td>2024</td><td><span class="role-tag org">Speaker</span></td></tr>
+      </tbody>
+      <tbody id="events-more" data-fold="Show all 21 events">
         <tr><td>Portugal Dreamin'</td><td>Lisbon</td><td>2024</td><td><span class="role-tag org">Speaker</span></td></tr>
         <tr><td>Dubai Dreamin'</td><td>Dubai</td><td>2024</td><td><span class="role-tag org">Speaker</span></td></tr>
         <tr><td>Cairo Dreamin'</td><td>Cairo</td><td>2024</td><td><span class="role-tag org">Speaker</span></td></tr>
@@ -1150,21 +1218,53 @@ const statIO = new IntersectionObserver((entries)=>{
 document.querySelectorAll('.stat-num[data-count]').forEach(el=>statIO.observe(el));
 
 
-// mobile nav toggle
-const navToggle = document.querySelector('.nav-toggle');
-const mobileMenu = document.getElementById('mobile-menu');
-navToggle.addEventListener('click', ()=>{
-  const isOpen = mobileMenu.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  navToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-});
-mobileMenu.querySelectorAll('a').forEach(a=>{
-  a.addEventListener('click', ()=>{
-    mobileMenu.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.setAttribute('aria-label', 'Open menu');
+// highlight the section you are reading in the nav
+const navLinksEl = document.querySelector('.nav-links');
+const navLinks = [...navLinksEl.querySelectorAll('a')];
+const linkFor = new Map(navLinks.map(a=>[a.getAttribute('href').slice(1), a]));
+const spy = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const current = linkFor.get(e.target.id);
+    navLinks.forEach(a=>{
+      a.classList.toggle('active', a === current);
+      if(a === current) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current');
+    });
+    if(current && navLinksEl.scrollWidth > navLinksEl.clientWidth){
+      navLinksEl.scrollTo({left: current.offsetLeft - (navLinksEl.clientWidth - current.offsetWidth)/2, behavior: prefersReduced ? 'auto' : 'smooth'});
+    }
   });
+},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main > header, main > section').forEach(el=>spy.observe(el));
+
+// on phones: long detail folds behind a button, card rows swipe
+const phone = matchMedia('(max-width:760px)');
+const folds = [...document.querySelectorAll('[data-fold]')].map(el=>{
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'fold-btn';
+  btn.setAttribute('aria-controls', el.id);
+  (el.closest('table') || el).after(btn);
+  const f = {el, btn, label: el.dataset.fold};
+  btn.addEventListener('click', ()=>{
+    const fold = !el.classList.contains('folded');
+    setFold(f, fold);
+    if(fold && btn.getBoundingClientRect().top < 80) btn.scrollIntoView({block:'center'});
+  });
+  return f;
 });
+function setFold(f, folded){
+  f.el.classList.toggle('folded', folded);
+  f.btn.setAttribute('aria-expanded', String(!folded));
+  f.btn.textContent = folded ? f.label : 'Show less';
+}
+const rows = document.querySelectorAll('.services, .more');
+function fitScreen(){
+  folds.forEach(f=>{ f.btn.hidden = !phone.matches; setFold(f, phone.matches); });
+  rows.forEach(r=>{ if(phone.matches) r.tabIndex = 0; else r.removeAttribute('tabindex'); });
+}
+phone.addEventListener('change', fitScreen);
+fitScreen();
+addEventListener('beforeprint', ()=>folds.forEach(f=>setFold(f, false)));
 </script>
 </body>
 </html>
