@@ -257,7 +257,7 @@ h1.name em{
 @media(max-width:760px){.now{grid-template-columns:1fr;gap:16px}}
 .now-label{
   font-family:var(--mono);font-size:12px;letter-spacing:0.16em;
-  color:var(--accent);text-transform:uppercase;padding-top:8px;
+  color:var(--accent);text-transform:uppercase;padding-top:8px;font-weight:400;
   display:flex;align-items:center;gap:10px;
 }
 .now-label::before{
@@ -494,7 +494,7 @@ blockquote{
   margin-top:64px;
 }
 @media(max-width:760px){.contact-grid{grid-template-columns:1fr;gap:48px}}
-.contact-block h4{
+.contact-block h3{
   font-family:var(--mono);font-size:11px;letter-spacing:0.16em;
   text-transform:uppercase;color:var(--accent);margin-bottom:20px;
 }
@@ -597,7 +597,7 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
 /* credentials vs product experience */
 .creds{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:56px;padding-top:40px;border-top:1px solid var(--rule-strong)}
 @media(max-width:820px){.creds{grid-template-columns:1fr;gap:36px}}
-.cred-group h4,.recog-group h4{
+.cred-group h3,.recog-group h3{
   font-family:var(--mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;
   color:var(--accent);margin-bottom:10px;font-weight:500;
 }
@@ -677,7 +677,7 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
 
 /* readability: no small label under 12px, stronger muted contrast */
 :root{--paper-mute:#4E6680;--accent:#016DC4}
-.stat-label,.case-industry,.speak-where,.speak-year,.quote-attr,.contact-block h4,footer,.svc-num,.cap,.now-meta{font-size:12px}
+.stat-label,.case-industry,.speak-where,.speak-year,.quote-attr,.contact-block h3,footer,.svc-num,.cap,.now-meta{font-size:12px}
 
 /* ───────────────────────── print ───────────────────────── */
 @media print{
@@ -775,7 +775,7 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
 <section id="now" style="padding:64px 0">
   <div class="wrap">
     <div class="now reveal">
-      <div class="now-label">Currently</div>
+      <h2 class="now-label">Currently</h2>
       <div>
         <h3>Salesforce Business Systems Specialist at <em>AMT</em>, The Association For Manufacturing Technology.</h3>
         <div class="now-meta">Full-time · Aug 2026 → Present · McLean, Virginia</div>
@@ -829,7 +829,7 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
 
     <div class="creds">
       <div class="cred-group reveal">
-        <h4>Certifications &amp; designations</h4>
+        <h3>Certifications &amp; designations</h3>
         <p class="cred-note">22 Salesforce certifications in total, most recently AIforce Foundations (December 2026). <a href="https://trailblazer.me/id/mmeta" target="_blank" rel="noopener">Verify them on my Trailblazer profile</a>.</p>
         <div class="caps">
           <span class="cap earned">Application Architect</span>
@@ -841,7 +841,7 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
         </div>
       </div>
       <div class="cred-group reveal reveal-d2">
-        <h4>Product experience</h4>
+        <h3>Product experience</h3>
         <p class="cred-note">Products I've used on client projects. This list describes experience, not certifications.</p>
         <div class="caps">
           <span class="cap">Sales Cloud</span>
@@ -989,7 +989,7 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
 
     <div class="recog-groups">
       <div class="recog-group reveal">
-        <h4>Credentials</h4>
+        <h3>Credentials</h3>
         <div class="recog-list">
           <div class="recog-item"><div class="recog-year">2026</div><div class="recog-text">Salesforce Application Architect<span>Earned through Data Architect, Sharing and Visibility Architect, Platform App Builder and Platform Developer I.</span></div></div>
           <div class="recog-item"><div class="recog-year">Ongoing</div><div class="recog-text">22 Salesforce certifications<span><a href="https://trailblazer.me/id/mmeta" target="_blank" rel="noopener">Trailblazer profile</a></span></div></div>
@@ -997,7 +997,7 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
         </div>
       </div>
       <div class="recog-group reveal reveal-d2">
-        <h4>Community recognition</h4>
+        <h3>Community recognition</h3>
         <div class="recog-list">
           <div class="recog-item"><div class="recog-year">2022 to present</div><div class="recog-text">Salesforce MVP</div></div>
           <div class="recog-item"><div class="recog-year">2025 &amp; 2026</div><div class="recog-text">Agentblazer Legend</div></div>
@@ -1007,7 +1007,7 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
         </div>
       </div>
       <div class="recog-group reveal reveal-d3">
-        <h4>Research &amp; press</h4>
+        <h3>Research &amp; press</h3>
         <div class="recog-list">
           <div class="recog-item"><div class="recog-year">2025 · Peer-reviewed paper</div><div class="recog-text">“Youth Engagement and Digital Capacity Building in EUSAIR”<span>ICCSM 2025, POLIS University · affiliated with University of Primorska, Slovenia · <a href="https://doi.org/10.37199/c41000311" target="_blank" rel="noopener">DOI 10.37199/c41000311</a></span></div></div>
           <div class="recog-item"><div class="recog-year">2025 · Featured</div><div class="recog-text">Swiss SDC · RisiAlbania · Helvetas guidance<span>“CRM: The Case of Salesforce” lists LDA Digital Solutions as a recommended Salesforce partner in Albania.</span></div></div>
@@ -1092,12 +1092,12 @@ h1.name{font-size:clamp(48px,7.5vw,112px);margin-bottom:14px}
 
     <div class="contact-grid">
       <div class="contact-block">
-        <h4>Direct</h4>
+        <h3>Direct</h3>
         <a class="contact-link" href="mailto:meta.marilo@gmail.com?subject=Salesforce%20project%20enquiry&amp;body=Process%20or%20team%3A%0AWhat%20needs%20to%20improve%3A%0ADesired%20outcome%3A%0APreferred%20timing%3A%0A%0APlease%20leave%20out%20passwords%20and%20confidential%20data.">meta.marilo@gmail.com</a>
         <a class="contact-link" href="https://www.linkedin.com/in/marilometa" target="_blank" rel="noopener">linkedin.com/in/marilometa</a>
       </div>
       <div class="contact-block">
-        <h4>Profiles &amp; organizations</h4>
+        <h3>Profiles &amp; organizations</h3>
         <a class="contact-link" href="https://trailblazer.me/id/mmeta" target="_blank" rel="noopener">trailblazer.me/id/mmeta</a>
         <a class="contact-link" href="https://ldasolution.com" target="_blank" rel="noopener">ldasolution.com</a>
         <a class="contact-link" href="https://ldaeurope.com" target="_blank" rel="noopener">ldaeurope.com</a>
